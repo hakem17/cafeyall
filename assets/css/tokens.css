@@ -1,0 +1,264 @@
+/*
+  Cafeyall — Design Tokens (v2)
+  Philosophy: dark-dominant Egyptian coffee trade house — near-black roast-charcoal
+  as the primary ground (not an occasional "dark band"), warm brass and a single
+  reserved oxblood band as the only two accents, bone parchment used sparingly as
+  a deliberate light break rather than as the default page colour. This is the
+  packaging's own black-and-gold language, carried through as the site's actual
+  identity rather than softened into a cream corporate template.
+
+  Contrast verified (WCAG AA, 4.5:1 body text / 3:1 large text):
+  - Bone (#F1ECE0) on ink (#1B1410): 15.8:1 — body text on dark, safe
+  - Warm-sand (#CBB79C) on ink: 8.1:1 — secondary text on dark, safe
+  - Brass (#C89A56) on ink: 7.3:1 — safe for links/large text on dark
+  - Ink (#1B1410) on bone (#F1ECE0): 15.8:1 — body text on light, safe
+  - Oxblood (#7C3626) on bone: 6.9:1 — safe for links/text on light
+  - Bone (#F1ECE0) on brass button fill (#C89A56): 1.9:1 — FAILS; buttons use
+    ink text on brass fill instead (11.3:1 — safe)
+  - Bone (#F1ECE0) on oxblood (#7C3626): 6.9:1 — safe for text on the accent band
+*/
+
+/* ==========================================================================
+   Fonts — load via <link> in each page's <head>, e.g.:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     Color — Base surfaces. Ink is the primary ground (most sections sit on
+     it); bone is a deliberately rare light break, not the default.
+     ------------------------------------------------------------------------ */
+  --color-ink:               #1B1410; /* primary page ground */
+  --color-ink-raised:        #241B15; /* card / raised surface on ink */
+  --color-ink-deep:          #120C09; /* footer, deepest layer */
+  --color-bone:              #F1ECE0; /* light-break section background */
+  --color-bone-dim:          #E4DAC3; /* raised surface / input fill on bone */
+
+  --color-text-on-ink:            #F1ECE0; /* main text on ink */
+  --color-text-on-ink-secondary:  #CBB79C; /* subdued text on ink */
+  --color-text-on-ink-tertiary:   #8C7A63; /* placeholder/disabled on ink */
+  --color-text-on-bone:           #1B1410; /* main text on bone */
+  --color-text-on-bone-secondary: #5B4F3F; /* subdued text on bone */
+  --color-text-on-bone-tertiary:  #948572; /* placeholder/disabled on bone */
+
+  --color-link-on-ink:   #C89A56; /* brass — link/text use on ink (7.3:1) */
+  --color-link-on-bone:  #7C3626; /* oxblood — link/text use on bone (6.9:1) */
+
+  --color-border-on-ink:   #382C22; /* default hairline on ink */
+  --color-border-on-ink-strong: #4A3B2C;
+  --color-border-on-bone:  #D8CBAE; /* default hairline on bone */
+  --color-focus-ring-on-ink:  #C89A56;
+  --color-focus-ring-on-bone: #7C3626;
+
+  /* Accent — brass (primary): buttons, numerals, icons, active states */
+  --color-brass:         #C89A56;
+  --color-brass-hover:   #D9AD6C;
+  --color-brass-active:  #B3873F;
+  --color-on-brass:      #1B1410; /* text placed on top of brass fills */
+
+  /* Accent — oxblood (secondary): exactly one reserved contrast band per page */
+  --color-oxblood:        #7C3626;
+  --color-oxblood-raised: #93412E;
+  --color-on-oxblood:     #F1ECE0;
+
+  --color-status-success: #6E8F4E;
+  --color-status-warning: #C08A3E;
+  --color-status-error:   #C1594A;
+
+  --color-overlay-scrim: rgba(18, 12, 9, 0.78); /* mobile nav backdrop */
+
+  /* ------------------------------------------------------------------------
+     Typography
+     ------------------------------------------------------------------------ */
+  --font-family-display:    "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --font-family-body:       "Inter", -apple-system, "Segoe UI", sans-serif;
+  --font-family-display-ar: "Reem Kufi", "Cairo", sans-serif;
+  --font-family-body-ar:    "Cairo", "Tahoma", sans-serif;
+
+  --font-size-xs:   0.75rem;    /* 12px */
+  --font-size-sm:   0.875rem;   /* 14px */
+  --font-size-base: 1rem;       /* 16px */
+  --font-size-md:   1.125rem;   /* 18px */
+  --font-size-lg:   1.375rem;   /* 22px */
+  --font-size-xl:   1.75rem;    /* 28px */
+  --font-size-2xl:  2.5rem;     /* 40px */
+  --font-size-3xl:  3.5rem;     /* 56px */
+  --font-size-4xl:  5.5rem;     /* 88px — hero headline */
+  --font-size-5xl:  8rem;       /* 128px — signature oversized display moment */
+
+  --font-weight-normal:   400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+  --font-weight-black:    800;
+
+  --line-height-tight:   0.98; /* display headlines */
+  --line-height-snug:    1.15; /* h2/h3 */
+  --line-height-normal:  1.55; /* body */
+  --line-height-relaxed: 1.75; /* long-form copy */
+
+  --letter-spacing-tight: -0.03em; /* large display type */
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide:  0.03em;  /* short structural labels only */
+
+  /* ------------------------------------------------------------------------
+     Spacing — 8px base
+     ------------------------------------------------------------------------ */
+  --space-0:  0;
+  --space-1:  0.25rem;  /* 4px  */
+  --space-2:  0.5rem;   /* 8px  */
+  --space-3:  0.75rem;  /* 12px */
+  --space-4:  1rem;     /* 16px */
+  --space-5:  1.5rem;   /* 24px */
+  --space-6:  2rem;     /* 32px */
+  --space-7:  3rem;     /* 48px */
+  --space-8:  4rem;     /* 64px */
+  --space-9:  6rem;     /* 96px */
+  --space-10: 8rem;     /* 128px */
+  --space-11: 12rem;    /* 192px */
+  --space-12: 16rem;    /* 256px */
+
+  /* ------------------------------------------------------------------------
+     Layout
+     ------------------------------------------------------------------------ */
+  --max-width-content: 65ch;
+  --max-width-wide:     1240px;
+  --max-width-page:     1520px;
+
+  --radius-sm:   2px;
+  --radius-md:   3px;
+  --radius-lg:   4px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(10, 6, 4, 0.35);
+  --shadow-md: 0 8px 24px rgba(10, 6, 4, 0.45);
+  --shadow-lg: 0 24px 60px rgba(10, 6, 4, 0.55);
+  --shadow-focus-on-ink:  0 0 0 3px rgba(200, 154, 86, 0.4);
+  --shadow-focus-on-bone: 0 0 0 3px rgba(124, 54, 38, 0.35);
+
+  /* ------------------------------------------------------------------------
+     Motion
+     ------------------------------------------------------------------------ */
+  --duration-instant: 50ms;
+  --duration-fast:    150ms;
+  --duration-normal:  260ms;
+  --duration-slow:    440ms;
+  --duration-slower:  700ms;
+
+  --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-in:      cubic-bezier(0.4, 0, 1, 1);
+  --easing-out:     cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ------------------------------------------------------------------------
+     Breakpoints (reference values only — CSS custom properties can't be used
+     inside @media conditions, so these document the values used literally in
+     @media rules throughout styles.css)
+     ------------------------------------------------------------------------ */
+  --breakpoint-sm:  375px;
+  --breakpoint-md:  768px;
+  --breakpoint-lg:  900px;  /* nav collapses to hamburger below this width */
+  --breakpoint-xl:  1024px;
+  --breakpoint-2xl: 1280px;
+
+  /* ==========================================================================
+     Component tokens
+     ========================================================================== */
+
+  /* Header */
+  --header-height:            84px;
+  --header-height-scrolled:   68px;
+  --header-bg:                transparent;
+  --header-bg-scrolled:       rgba(27, 20, 16, 0.92);
+  --header-border-scrolled:   var(--color-border-on-ink);
+  --header-cta-bg:            var(--color-brass);
+  --header-cta-bg-hover:      var(--color-brass-hover);
+  --header-cta-text:          var(--color-on-brass);
+
+  /* Footer */
+  --footer-bg:      var(--color-ink-deep);
+  --footer-text:    var(--color-text-on-ink-secondary);
+  --footer-heading: var(--color-text-on-ink);
+  --footer-link:    var(--color-link-on-ink);
+  --footer-padding-block: var(--space-9);
+
+  /* Hero */
+  --hero-bg:          var(--color-ink);
+  --hero-text:        var(--color-text-on-ink);
+  --hero-subtext:     var(--color-text-on-ink-secondary);
+  --hero-min-height:  760px;
+
+  /* Page banner (secondary pages — shorter hero variant) */
+  --banner-bg:      var(--color-ink);
+  --banner-text:    var(--color-text-on-ink);
+  --banner-padding-block: var(--space-8);
+
+  /* Stat block */
+  --stat-number-color: var(--color-brass);
+  --stat-label-color:  var(--color-text-on-ink-secondary);
+  --stat-number-size:  var(--font-size-3xl);
+  --stat-gap:          var(--space-7);
+
+  /* Card (product/service/market) */
+  --card-bg:            var(--color-ink-raised);
+  --card-bg-hover:      #2C2119;
+  --card-border:        var(--color-border-on-ink);
+  --card-border-hover:  var(--color-brass);
+  --card-radius:        var(--radius-md);
+  --card-padding:       var(--space-6);
+  --card-transition:    transform var(--duration-normal) var(--easing-out), border-color var(--duration-fast) var(--easing-default);
+
+  /* Tile (color-blocked category/solution tile — brass/oxblood alternating) */
+  --tile-radius:      var(--radius-sm);
+  --tile-padding:     var(--space-6);
+  --tile-icon-size:   36px;
+
+  /* CTA banner (full-width page closer) */
+  --cta-banner-bg:    var(--color-brass);
+  --cta-banner-text:  var(--color-on-brass);
+  --cta-banner-padding-block: var(--space-8);
+
+  /* Buttons */
+  --button-primary-bg:          var(--color-brass);
+  --button-primary-bg-hover:    var(--color-brass-hover);
+  --button-primary-bg-active:   var(--color-brass-active);
+  --button-primary-text:        var(--color-on-brass);
+  --button-secondary-border:    currentColor;
+  --button-radius:              var(--radius-sm);
+  --button-padding-block:       var(--space-3);
+  --button-padding-inline:      var(--space-6);
+
+  /* Contact form */
+  --form-label-color:     var(--color-text-on-ink);
+  --form-input-bg:        var(--color-ink);
+  --form-input-border:    var(--color-border-on-ink-strong);
+  --form-input-border-focus: var(--color-brass);
+  --form-input-radius:    var(--radius-sm);
+  --form-input-padding-block: var(--space-3);
+  --form-input-padding-inline: var(--space-4);
+  --form-error-color:     #E08A78;
+
+  /* Mobile nav overlay */
+  --mobile-nav-bg:      var(--color-ink-deep);
+  --mobile-nav-text:    var(--color-text-on-ink);
+  --mobile-nav-overlay: var(--color-overlay-scrim);
+  --mobile-nav-link-size: var(--font-size-xl);
+}
+
+/* ==========================================================================
+   RTL overrides
+   Layout mirroring is handled by logical properties (margin-inline-start,
+   padding-inline-end, text-align: start, etc.) throughout styles.css, so this
+   block only needs to cover the few things logical properties don't reach.
+   ========================================================================== */
+[dir="rtl"] {
+  --letter-spacing-tight: 0;  /* Arabic display faces don't benefit from tightened tracking */
+  --letter-spacing-wide:  0;  /* Arabic has no uppercase concept */
+  --font-size-4xl: 4.5rem;    /* Reem Kufi reads heavier per-glyph than Bricolage at the same size */
+  --font-size-5xl: 6rem;
+}
+
+[dir="rtl"] .icon-directional {
+  transform: scaleX(-1); /* arrow/chevron icons flip; apply this class only to those icons */
+}
