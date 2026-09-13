@@ -1,4 +1,4 @@
-/* Cafeyall — shared vanilla JS. No build step, no dependencies. */
+/* Coffee'yall.shared vanilla JS. No build step, no dependencies. */
 (function () {
   "use strict";
 
@@ -20,7 +20,7 @@
 
     function getFocusable() {
       return Array.prototype.slice.call(
-        overlay.querySelectorAll('a[href], button:not([disabled])')
+        overlay.querySelectorAll("a[href], button:not([disabled])"),
       );
     }
 
@@ -101,7 +101,10 @@
     var search = window.location.search;
     if (!search) return;
     links.forEach(function (link) {
-      link.setAttribute("href", link.getAttribute("href").split("?")[0] + search);
+      link.setAttribute(
+        "href",
+        link.getAttribute("href").split("?")[0] + search,
+      );
     });
   }
 
@@ -113,21 +116,27 @@
     if (!form) return;
 
     var params = new URLSearchParams(window.location.search);
-    var interest = params.get("interest");
-    if (interest) {
-      var select = form.querySelector('[name="interest"]');
-      if (select) {
-        var option = select.querySelector('option[value="' + interest + '"]');
-        if (option) select.value = interest;
-      }
-    }
+    ["interest", "enquiry_type"].forEach(function (key) {
+      var value = params.get(key);
+      if (!value) return;
+      var select = form.querySelector('[name="' + key + '"]');
+      if (!select) return;
+      var option = select.querySelector('option[value="' + value + '"]');
+      if (option) select.value = value;
+    });
 
     // Lead-tracking context: page the inquiry came from, plus any UTM
     // parameters present in the URL. Silently no-ops on pages/forms that
     // don't carry these hidden fields.
     var pageSourceField = form.querySelector('[name="page_source"]');
     if (pageSourceField) pageSourceField.value = window.location.pathname;
-    ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (key) {
+    [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_term",
+      "utm_content",
+    ].forEach(function (key) {
       var value = params.get(key);
       var field = form.querySelector('[name="' + key + '"]');
       if (field && value) field.value = value;
@@ -146,11 +155,17 @@
     function validateField(field) {
       var value = field.value.trim();
       if (field.hasAttribute("required") && !value) {
-        setError(field, field.dataset.errorRequired || "This field is required.");
+        setError(
+          field,
+          field.dataset.errorRequired || "This field is required.",
+        );
         return false;
       }
       if (field.type === "email" && value && !emailPattern.test(value)) {
-        setError(field, field.dataset.errorEmail || "Enter a valid email address.");
+        setError(
+          field,
+          field.dataset.errorEmail || "Enter a valid email address.",
+        );
         return false;
       }
       setError(field, "");
@@ -158,11 +173,13 @@
     }
 
     var fields = Array.prototype.slice.call(
-      form.querySelectorAll(".form__input, .form__select, .form__textarea")
+      form.querySelectorAll(".form__input, .form__select, .form__textarea"),
     );
 
     fields.forEach(function (field) {
-      field.addEventListener("blur", function () { validateField(field); });
+      field.addEventListener("blur", function () {
+        validateField(field);
+      });
     });
 
     form.addEventListener("submit", function (e) {
@@ -191,9 +208,28 @@
             form.hidden = true;
             if (statusEl) {
               statusEl.hidden = false;
-              statusEl.textContent = statusEl.dataset.successText || "Thank you — we'll be in touch shortly.";
+              statusEl.textContent =
+                statusEl.dataset.successText ||
+                "Thank you.we'll be in touch shortly.";
               statusEl.focus();
             }
+            // Conversion tracking: push to GTM/GA4's dataLayer if present, and
+            // fire a plain DOM event so any other analytics snippet can listen
+            // without this file needing to know which tool is wired up.
+            if (
+              window.dataLayer &&
+              typeof window.dataLayer.push === "function"
+            ) {
+              window.dataLayer.push({
+                event: "contact_form_submit",
+                form_id: form.id || "contact",
+              });
+            }
+            document.dispatchEvent(
+              new CustomEvent("cafeyall:form_submit", {
+                detail: { form: form },
+              }),
+            );
           } else {
             throw new Error("submit-failed");
           }
@@ -201,7 +237,9 @@
         .catch(function () {
           if (statusEl) {
             statusEl.hidden = false;
-            statusEl.textContent = statusEl.dataset.errorText || "Something went wrong. Please try again or email us directly.";
+            statusEl.textContent =
+              statusEl.dataset.errorText ||
+              "Something went wrong. Please try again or email us directly.";
             statusEl.focus();
           }
           if (submitBtn) submitBtn.disabled = false;
@@ -210,123 +248,8 @@
   }
 
   /* ------------------------------------------------------------------
-     Scroll-triggered reveal: fade + rise for section headers, hero/banner
-     content, and staggered fade for cards / stat items within their grid.
-     Progressive enhancement only — classes are added here, never baked
-     into the HTML, so content is fully visible if this never runs.
-     ------------------------------------------------------------------ */
-  function initScrollReveal() {
-    if (!("IntersectionObserver" in window)) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    function prep(el, extraClass, delayMs) {
-      el.classList.add("reveal");
-      if (extraClass) el.classList.add(extraClass);
-      if (delayMs) el.style.setProperty("--reveal-delay", delayMs + "ms");
-      io.observe(el);
-    }
-
-    var blockSelectors = [
-      ".section__head",
-      ".page-banner__inner",
-      ".hero__content",
-      ".container--narrow",
-      ".cta-banner__inner",
-    ];
-    blockSelectors.forEach(function (selector) {
-      document.querySelectorAll(selector).forEach(function (el) {
-        prep(el, null, 0);
-      });
-    });
-
-    document.querySelectorAll(".hero__media").forEach(function (el) {
-      prep(el, "reveal--scale", 120);
-    });
-
-    document.querySelectorAll(".contact-layout > *").forEach(function (el, i) {
-      prep(el, null, Math.min(i, 4) * 120);
-    });
-
-    var STAGGER_STEP = 90;
-    var STAGGER_MAX = 6;
-
-    document.querySelectorAll(".cards-grid").forEach(function (grid) {
-      grid.querySelectorAll(":scope > .card").forEach(function (card, i) {
-        prep(card, null, Math.min(i, STAGGER_MAX) * STAGGER_STEP);
-      });
-    });
-
-    document.querySelectorAll(".stat-grid").forEach(function (grid) {
-      grid.querySelectorAll(":scope > .stat-item").forEach(function (item, i) {
-        prep(item, null, Math.min(i, STAGGER_MAX) * STAGGER_STEP);
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------
-     Stat number count-up when the stat block scrolls into view.
-     Reads the existing text (e.g. "10+" or "+10"), animates the numeric
-     part only, preserving whatever prefix/suffix characters surround it.
-     ------------------------------------------------------------------ */
-  function initStatCountUp() {
-    var nums = document.querySelectorAll(".stat-item__number");
-    if (!nums.length) return;
-    if (!("IntersectionObserver" in window)) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          io.unobserve(entry.target);
-          animate(entry.target);
-        });
-      },
-      { threshold: 0.4 }
-    );
-
-    nums.forEach(function (el) {
-      io.observe(el);
-    });
-
-    function animate(el) {
-      var text = el.textContent.trim();
-      var match = text.match(/\d+/);
-      if (!match) return;
-      var target = parseInt(match[0], 10);
-      var prefix = text.slice(0, match.index);
-      var suffix = text.slice(match.index + match[0].length);
-      var duration = 1200;
-      var start = null;
-
-      function step(ts) {
-        if (start === null) start = ts;
-        var progress = Math.min((ts - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        var current = Math.round(target * eased);
-        el.textContent = prefix + current + suffix;
-        if (progress < 1) window.requestAnimationFrame(step);
-        else el.textContent = prefix + target + suffix;
-      }
-      window.requestAnimationFrame(step);
-    }
-  }
-
-  /* ------------------------------------------------------------------
      Thin scroll-progress bar fixed to the top of the viewport.
-     Injected at runtime — no HTML changes needed on any page.
+     Injected at runtime.no HTML changes needed on any page.
      ------------------------------------------------------------------ */
   function initScrollProgress() {
     var bar = document.createElement("div");
@@ -336,8 +259,10 @@
 
     function update() {
       var scrollTop = window.scrollY;
-      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      var pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      var docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      var pct =
+        docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
       bar.style.width = pct + "%";
     }
     update();
@@ -380,8 +305,6 @@
     initScrollHeader();
     initLangSwitch();
     initContactForm();
-    initScrollReveal();
-    initStatCountUp();
     initScrollProgress();
     initPageTransitions();
   });
