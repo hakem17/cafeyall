@@ -1278,6 +1278,11 @@ html.intro-locked {
   width: 100%;
   min-width: 0;
 }
+.footer__address {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--footer-text);
+}
 .footer__map iframe {
   display: block;
   width: 100%;
